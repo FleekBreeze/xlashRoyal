@@ -1,0 +1,486 @@
+/* ------------------------------------------------------------
+   Torres & Tropas — visual "computador antigo": janelas com barra de
+   título, botões com relevo 3D, cinzento clássico e azul-marinho, tal
+   como o Windows 98/XP. Sem neons, sem brilho, sem terminal.
+   O tabuleiro do jogo mantém-se em ASCII/monospace por dentro da janela.
+   ------------------------------------------------------------ */
+
+:root {
+  --win-face:        #c0c0c0;
+  --win-face-light:  #dfdfdf;
+  --win-highlight:   #ffffff;
+  --win-shadow:      #808080;
+  --win-shadow-dark: #404040;
+  --win-desktop:     #008080;
+  --win-titlebar-a:  #000080;
+  --win-titlebar-b:  #1084d0;
+  --win-text:        #000000;
+  --win-text-muted:  #4a4a4a;
+  --win-select:      #000080;
+  --win-select-text: #ffffff;
+
+  --player: #223d66;
+  --enemy:  #6b2a2a;
+  --gold:   #6b551f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--win-desktop);
+  color: var(--win-text);
+  font-family: Tahoma, Verdana, "MS Sans Serif", sans-serif;
+  min-height: 100%;
+}
+
+.hidden { display: none !important; }
+
+.mono {
+  font-family: 'Courier New', ui-monospace, Consolas, monospace;
+}
+
+/* ---------------------------------------------------------- */
+/* JANELAS (estilo Win98/XP: barra de título + relevo 3D)        */
+/* ---------------------------------------------------------- */
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 14px;
+}
+
+.win-window {
+  width: 100%;
+  max-width: 560px;
+  background: var(--win-face);
+  padding: 3px;
+  box-shadow:
+    inset -1px -1px 0 var(--win-shadow-dark),
+    inset 1px 1px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow),
+    inset 2px 2px 0 var(--win-face-light);
+}
+.win-window--narrow { max-width: 460px; }
+.win-window--game { max-width: 620px; }
+.win-window--dialog { max-width: 380px; width: 90%; }
+
+.win-titlebar {
+  background: linear-gradient(to right, var(--win-titlebar-a), var(--win-titlebar-b));
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 6px 5px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  letter-spacing: 0.3px;
+}
+.win-controls { display: flex; gap: 3px; }
+.win-control-btn {
+  width: 17px;
+  height: 15px;
+  background: var(--win-face);
+  color: #000;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+  cursor: default;
+  box-shadow:
+    inset -1px -1px 0 var(--win-shadow-dark),
+    inset 1px 1px 0 var(--win-highlight);
+}
+
+.win-body { padding: 16px 18px; }
+.win-body--game { padding: 10px; display: flex; flex-direction: column; align-items: center; }
+
+.win-section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--win-text-muted);
+  margin: 16px 0 8px;
+  border-bottom: 1px solid var(--win-shadow);
+  padding-bottom: 3px;
+}
+.win-section-title:first-child { margin-top: 0; }
+
+/* ---------------------------------------------------------- */
+/* TIPOGRAFIA GERAL                                              */
+/* ---------------------------------------------------------- */
+h1 {
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+h1 .amp { color: var(--gold); }
+
+.subtitle {
+  color: var(--win-text-muted);
+  font-size: 12.5px;
+  margin: 0 0 16px;
+}
+
+/* ---------------------------------------------------------- */
+/* BOTÕES (relevo 3D clássico)                                   */
+/* ---------------------------------------------------------- */
+.win-btn {
+  background: var(--win-face);
+  color: var(--win-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border: none;
+  box-shadow:
+    inset -1px -1px 0 var(--win-shadow-dark),
+    inset 1px 1px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow),
+    inset 2px 2px 0 var(--win-face-light);
+}
+.win-btn:active:not(:disabled) {
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight),
+    inset 2px 2px 0 var(--win-shadow),
+    inset -2px -2px 0 var(--win-face-light);
+}
+.win-btn:disabled { color: var(--win-shadow); cursor: not-allowed; }
+.win-btn--primary { font-weight: 700; }
+.win-btn--block { display: block; width: 100%; margin-top: 10px; text-align: center; }
+.win-btn--big {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+.win-btn--big::before { content: "» "; color: var(--gold); }
+
+/* ---------------------------------------------------------- */
+/* CAMPO DE TEXTO                                                */
+/* ---------------------------------------------------------- */
+.text-input {
+  width: 100%;
+  background: #fff;
+  color: var(--win-text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+  margin-bottom: 16px;
+  border: none;
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight),
+    inset 2px 2px 0 var(--win-shadow);
+}
+.text-input:focus { outline: 1px dotted var(--win-text); }
+
+/* ---------------------------------------------------------- */
+/* ECRÃ DE INÍCIO (hub)                                          */
+/* ---------------------------------------------------------- */
+.home-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.home-title { font-size: 18px; }
+.avatar-preview {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--win-face);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight);
+}
+.avatar-preview svg { width: 100%; height: 100%; display: block; }
+
+.home-buttons { margin-top: 4px; }
+
+/* ---------------------------------------------------------- */
+/* ECRÃ DE PERFIL                                                */
+/* ---------------------------------------------------------- */
+.profile-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.stat-panel {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 6px;
+  background: var(--win-shadow);
+}
+.stat-cell {
+  flex: 1;
+  background: var(--win-face);
+  padding: 10px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 1px 1px 0 var(--win-shadow-dark);
+}
+.stat-value { font-size: 18px; font-weight: 700; }
+.stat-label { font-size: 10px; color: var(--win-text-muted); text-transform: uppercase; letter-spacing: .5px; }
+
+.avatar-picker {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.avatar-option {
+  width: 56px;
+  height: 56px;
+  background: var(--win-face);
+  cursor: pointer;
+  box-shadow:
+    inset -1px -1px 0 var(--win-shadow-dark),
+    inset 1px 1px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow),
+    inset 2px 2px 0 var(--win-face-light);
+}
+.avatar-option svg { width: 100%; height: 100%; display: block; }
+.avatar-option.selected {
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight),
+    inset 2px 2px 0 var(--win-select);
+  outline: 2px solid var(--win-select);
+  outline-offset: 1px;
+}
+
+.seed-help { font-size: 11px; color: var(--win-text-muted); margin: 0 0 10px; line-height: 1.5; }
+.seed-textarea {
+  width: 100%;
+  background: #fff;
+  color: var(--win-text);
+  font-size: 11px;
+  padding: 8px;
+  resize: vertical;
+  margin-bottom: 10px;
+  border: none;
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight),
+    inset 2px 2px 0 var(--win-shadow);
+}
+.seed-textarea:focus { outline: 1px dotted var(--win-text); }
+.seed-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.seed-feedback { font-size: 11px; color: var(--win-text-muted); margin: 10px 0 0; min-height: 14px; }
+
+/* ---------------------------------------------------------- */
+/* ECRÃ DE DECK                                                  */
+/* ---------------------------------------------------------- */
+.menu-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.menu-top-row .subtitle { margin: 0; }
+
+.card-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.pick-card {
+  background: var(--win-face);
+  padding: 10px 8px;
+  cursor: pointer;
+  text-align: center;
+  position: relative;
+  box-shadow:
+    inset -1px -1px 0 var(--win-shadow-dark),
+    inset 1px 1px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow),
+    inset 2px 2px 0 var(--win-face-light);
+}
+.pick-card.selected {
+  background: var(--win-select);
+  color: var(--win-select-text);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight);
+}
+.pick-card.selected .pdesc,
+.pick-card.selected .stats { color: #cfd6ea; }
+
+.pick-card .glyph { display: block; margin-bottom: 4px; line-height: 0; }
+.pick-card .glyph svg { width: 30px; height: 30px; display: block; margin: 0 auto; }
+.pick-card .glyph .glyph-letter { font-size: 24px; font-weight: 700; line-height: 1; display: inline-block; }
+.pick-card .pname { font-size: 11.5px; font-weight: 700; display: block; }
+.pick-card .pdesc { font-size: 10px; color: var(--win-text-muted); display: block; margin-top: 5px; line-height: 1.4; }
+.pick-card .stats {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 7px;
+  font-size: 9.5px;
+  color: var(--win-text-muted);
+}
+
+.deck-status { font-size: 12.5px; color: var(--win-text-muted); margin-bottom: 6px; }
+#deck-count { color: var(--win-text); font-weight: 700; }
+
+.difficulty-options { display: flex; gap: 6px; flex-wrap: wrap; }
+.diff-btn {
+  background: var(--win-face);
+  color: var(--win-text);
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 8px 10px;
+  cursor: pointer;
+  border: none;
+  box-shadow:
+    inset -1px -1px 0 var(--win-shadow-dark),
+    inset 1px 1px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow),
+    inset 2px 2px 0 var(--win-face-light);
+}
+.diff-btn.selected {
+  background: var(--win-select);
+  color: var(--win-select-text);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight);
+}
+
+/* ---------------------------------------------------------- */
+/* JOGO                                                          */
+/* ---------------------------------------------------------- */
+.hud {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px;
+}
+
+.mana-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--win-face);
+  padding: 5px 10px;
+  font-size: 12px;
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight);
+}
+.mana-label { color: var(--win-text-muted); font-weight: 700; }
+.mana-ascii { font-size: 13px; letter-spacing: 1px; color: var(--player); white-space: pre; }
+.enemy-mana .mana-ascii { color: var(--enemy); }
+.mana-value { color: var(--win-text); font-weight: 700; min-width: 16px; text-align: right; }
+
+.board-wrap {
+  position: relative;
+  margin: 8px 0;
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight),
+    inset 2px 2px 0 var(--win-shadow);
+}
+
+#board {
+  display: block;
+  max-width: 92vw;
+  max-height: 64vh;
+  width: auto;
+  height: auto;
+  background: #e9e6da;
+  cursor: crosshair;
+}
+
+.hand { display: flex; gap: 6px; }
+
+.card {
+  background: var(--win-face);
+  width: 52px;
+  height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    inset -1px -1px 0 var(--win-shadow-dark),
+    inset 1px 1px 0 var(--win-highlight),
+    inset -2px -2px 0 var(--win-shadow),
+    inset 2px 2px 0 var(--win-face-light);
+}
+.card.selected {
+  background: var(--win-select);
+  color: var(--win-select-text);
+  box-shadow:
+    inset 1px 1px 0 var(--win-shadow-dark),
+    inset -1px -1px 0 var(--win-highlight);
+}
+.card.selected .cname { color: #cfd6ea; }
+.card.disabled { opacity: .45; cursor: not-allowed; }
+.card .glyph { display: block; line-height: 0; }
+.card .glyph svg { width: 24px; height: 24px; display: block; margin: 0 auto; }
+.card .glyph .glyph-letter { font-size: 20px; font-weight: 700; line-height: 1; display: inline-block; }
+.card .cost { position: absolute; bottom: 3px; right: 5px; font-size: 10.5px; font-weight: 700; }
+.card .cname { font-size: 8px; color: var(--win-text-muted); margin-top: 2px; }
+
+/* ---------------------------------------------------------- */
+/* OVERLAYS (fim de jogo / tutorial) — como uma caixa de diálogo */
+/* ---------------------------------------------------------- */
+.game-over-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.tutorial-overlay .win-body { max-height: 74vh; overflow-y: auto; }
+.tutorial-overlay h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--win-text);
+  margin: 14px 0 5px;
+}
+.tutorial-overlay h3:first-child { margin-top: 0; }
+.tutorial-overlay p, .tutorial-overlay li {
+  font-size: 12px;
+  color: var(--win-text-muted);
+  line-height: 1.5;
+}
+.tutorial-overlay ul { margin: 4px 0; padding-left: 16px; }
+
+#game-over-text { font-size: 12.5px; color: var(--win-text-muted); margin: 0 0 4px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 18px; }
+  .win-body { padding: 12px; }
+}

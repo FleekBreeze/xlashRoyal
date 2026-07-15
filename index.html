@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torres &amp; Tropas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- ECRÃ 0 — ENTRADA (só da primeira vez: pede o nome)            -->
+<!-- ============================================================ -->
+<section id="welcome-screen" class="screen">
+  <div class="win-window win-window--narrow">
+    <div class="win-titlebar">
+      <span>Torres &amp; Tropas — Configuração</span>
+      <div class="win-controls">
+        <span class="win-control-btn">_</span>
+        <span class="win-control-btn">&#9633;</span>
+        <span class="win-control-btn">&times;</span>
+      </div>
+    </div>
+    <div class="win-body">
+      <h1>TORRES <span class="amp">&amp;</span> TROPAS</h1>
+      <p class="subtitle">Como te chamas, comandante?</p>
+      <input type="text" id="name-input" class="text-input" placeholder="O teu nome" maxlength="18">
+      <button id="enter-btn" class="win-btn win-btn--primary">Entrar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ECRÃ 1 — INÍCIO (hub: Perfil / Deck / Tutorial)               -->
+<!-- ============================================================ -->
+<section id="home-screen" class="screen hidden">
+  <div class="win-window win-window--narrow">
+    <div class="win-titlebar">
+      <span>Torres &amp; Tropas</span>
+      <div class="win-controls">
+        <span class="win-control-btn">_</span>
+        <span class="win-control-btn">&#9633;</span>
+        <span class="win-control-btn">&times;</span>
+      </div>
+    </div>
+    <div class="win-body">
+      <div class="home-avatar-row">
+        <span id="home-avatar" class="avatar-preview"></span>
+        <div>
+          <h1 class="home-title">TORRES <span class="amp">&amp;</span> TROPAS</h1>
+          <p class="subtitle" id="home-greeting">Bem-vindo, comandante.</p>
+        </div>
+      </div>
+
+      <div class="home-buttons">
+        <button id="btn-go-profile" class="win-btn win-btn--big">Profile</button>
+        <button id="btn-go-deck" class="win-btn win-btn--big">Deck</button>
+        <button id="btn-go-tutorial" class="win-btn win-btn--big">Tutorial</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ECRÃ 2 — PERFIL (estatísticas, avatar, seed)                  -->
+<!-- ============================================================ -->
+<section id="profile-screen" class="screen hidden">
+  <div class="win-window win-window--narrow">
+    <div class="win-titlebar">
+      <span>Perfil</span>
+      <div class="win-controls">
+        <span class="win-control-btn">_</span>
+        <span class="win-control-btn">&#9633;</span>
+        <span class="win-control-btn">&times;</span>
+      </div>
+    </div>
+    <div class="win-body">
+      <h2 class="win-section-title">Comandante</h2>
+      <p class="profile-name" id="profile-name">Jogador</p>
+
+      <div class="stat-panel">
+        <div class="stat-cell"><span class="stat-value" id="stat-matches">0</span><span class="stat-label">Partidas</span></div>
+        <div class="stat-cell"><span class="stat-value" id="stat-wins">0</span><span class="stat-label">Vitórias</span></div>
+        <div class="stat-cell"><span class="stat-value" id="stat-losses">0</span><span class="stat-label">Derrotas</span></div>
+      </div>
+
+      <h2 class="win-section-title">Avatar</h2>
+      <div id="avatar-picker" class="avatar-picker"></div>
+
+      <button id="change-name-btn-profile" class="win-btn">Trocar de nome</button>
+
+      <h2 class="win-section-title">Dados (seed)</h2>
+      <p class="seed-help">
+        Gera um texto com o teu progresso para guardares, ou cola aqui uma
+        seed que já tenhas para a importares neste navegador.
+      </p>
+      <textarea id="seed-textarea" class="seed-textarea" rows="3" placeholder="Cola aqui a tua seed para importar..."></textarea>
+      <div class="seed-buttons">
+        <button id="seed-export-btn" class="win-btn">Gerar / copiar seed</button>
+        <button id="seed-import-btn" class="win-btn">Importar desta seed</button>
+      </div>
+      <p id="seed-feedback" class="seed-feedback"></p>
+
+      <button id="back-home-from-profile" class="win-btn win-btn--primary win-btn--block">&laquo; Voltar ao Início</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ECRÃ 3 — DECK (escolha de cartas + dificuldade)               -->
+<!-- ============================================================ -->
+<section id="menu-screen" class="screen hidden">
+  <div class="win-window">
+    <div class="win-titlebar">
+      <span>Deck</span>
+      <div class="win-controls">
+        <span class="win-control-btn">_</span>
+        <span class="win-control-btn">&#9633;</span>
+        <span class="win-control-btn">&times;</span>
+      </div>
+    </div>
+    <div class="win-body">
+      <div class="menu-top-row">
+        <p class="subtitle" id="menu-greeting">Escolhe 3 cartas para o teu deck.</p>
+        <button id="tutorial-btn-menu" class="win-btn">Tutorial</button>
+      </div>
+
+      <div id="card-picker" class="card-picker"></div>
+
+      <div class="deck-status">
+        <span id="deck-count">0</span> / 3 cartas selecionadas
+      </div>
+
+      <div class="difficulty-picker">
+        <h2 class="win-section-title">Nível da IA</h2>
+        <div class="difficulty-options" id="difficulty-options">
+          <button class="diff-btn selected" data-level="1">I — Recruta</button>
+          <button class="diff-btn" data-level="2">II — Veterano</button>
+          <button class="diff-btn" data-level="3">III — Comandante</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="win-btn win-btn--primary win-btn--block" disabled>Começar Batalha</button>
+      <button id="back-home-from-deck" class="win-btn win-btn--block">&laquo; Voltar ao Início</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ECRÃ 4 — JOGO                                                 -->
+<!-- ============================================================ -->
+<section id="game-screen" class="screen hidden">
+  <div class="win-window win-window--game">
+    <div class="win-titlebar">
+      <span>Batalha</span>
+      <div class="win-controls">
+        <span class="win-control-btn">_</span>
+        <span class="win-control-btn">&#9633;</span>
+        <span class="win-control-btn">&times;</span>
+      </div>
+    </div>
+    <div class="win-body win-body--game">
+
+      <div class="hud hud-top">
+        <div class="mana-box enemy-mana">
+          <span class="mana-label">IA</span>
+          <span id="enemy-mana-ascii" class="mana-ascii mono">[..........]</span>
+          <span id="enemy-mana-value" class="mana-value">0</span>
+        </div>
+        <button id="menu-return-btn" class="win-btn">&#9776; Início</button>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="board" width="496" height="568"></canvas>
+        <div id="game-over-overlay" class="game-over-overlay hidden">
+          <div class="win-window win-window--dialog">
+            <div class="win-titlebar">
+              <span id="game-over-title">Vitória!</span>
+              <div class="win-controls"><span class="win-control-btn">&times;</span></div>
+            </div>
+            <div class="win-body">
+              <p id="game-over-text"></p>
+              <button id="rematch-btn" class="win-btn win-btn--primary win-btn--block">Jogar Novamente</button>
+              <button id="back-to-menu-btn" class="win-btn win-btn--block">Voltar ao Início</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud hud-bottom">
+        <div class="mana-box player-mana">
+          <span class="mana-label">Mana</span>
+          <span id="player-mana-ascii" class="mana-ascii mono">[..........]</span>
+          <span id="player-mana-value" class="mana-value">0</span>
+        </div>
+        <div id="hand" class="hand"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MODAL DE TUTORIAL (partilhado por todos os ecrãs)             -->
+<!-- ============================================================ -->
+<div id="tutorial-overlay" class="tutorial-overlay hidden">
+  <div class="win-window win-window--dialog">
+    <div class="win-titlebar">
+      <span>Tutorial</span>
+      <div class="win-controls"><span id="tutorial-close-x" class="win-control-btn">&times;</span></div>
+    </div>
+    <div class="win-body">
+      <h3>Objetivo</h3>
+      <p>Destrói a torre principal do inimigo (a do meio, com "$$$") antes que
+        ele destrua a tua. Destruir uma torre lateral "desperta" a torre
+        principal desse lado, que passa a atacar também.</p>
+
+      <h3>Mana</h3>
+      <p>A barra de mana enche +1 por segundo, até um máximo de 10. Cada tropa
+        ou feitiço tem um custo em mana — só o podes jogar se tiveres mana
+        suficiente para isso.</p>
+
+      <h3>Instruções rápidas</h3>
+      <ul>
+        <li>Escolhe 3 cartas (tropas ou feitiços) no Deck antes de começar.</li>
+        <li>Clica numa carta da tua mão e depois numa célula do teu lado do
+          tabuleiro para colocar uma tropa.</li>
+        <li>Feitiços podem ser lançados em qualquer célula, incluindo o lado
+          inimigo.</li>
+        <li>As tropas combatem por conta própria: cada tipo tem o seu foco
+          (tropas perto, torres, ou o inimigo mais próximo).</li>
+      </ul>
+
+      <button id="tutorial-close-btn" class="win-btn win-btn--primary win-btn--block">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<script src="npcs.js"></script>
+<script src="npc-icons.js"></script>
+<script src="spells.js"></script>
+<script src="avatars.js"></script>
+<script src="storage.js"></script>
+<script src="ai.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
